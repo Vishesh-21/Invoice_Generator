@@ -1,14 +1,11 @@
 import React from "react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
+import { useInvoice } from "@/context/invoice-context";
 
 export const InvoiceContactDetails = () => {
+  const { invoice, updateInvoice } = useInvoice();
   return (
     <Card>
       <CardHeader>
@@ -20,11 +17,23 @@ export const InvoiceContactDetails = () => {
           <h1 className="font-medium">Form (Your Details)</h1>
           <div className="space-y-2">
             <Label htmlFor="name">Name</Label>
-            <Input type="text" id="name" placeholder="Enter Your Name" />
+            <Input
+              type="text"
+              id="name"
+              placeholder="Enter Your Name"
+              value={invoice.fromName}
+              onChange={(e) => updateInvoice({ fromName: e.target.value })}
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input type="email" id="email" placeholder="your@email.com" />
+            <Input
+              type="email"
+              id="email"
+              placeholder="your@email.com"
+              value={invoice.fromEmail}
+              onChange={(e) => updateInvoice({ fromEmail: e.target.value })}
+            />
           </div>
         </div>
 
@@ -37,6 +46,8 @@ export const InvoiceContactDetails = () => {
               type="text"
               id="clientName"
               placeholder="Enter Client Name"
+              value={invoice.clientName}
+              onChange={(e) => updateInvoice({ clientName: e.target.value })}
             />
           </div>
           <div className="space-y-2">
@@ -45,6 +56,8 @@ export const InvoiceContactDetails = () => {
               type="email"
               id="clientEmail"
               placeholder="client@email.com"
+              value={invoice.clientEmail}
+              onChange={(e) => updateInvoice({ clientEmail: e.target.value })}
             />
           </div>
         </div>
