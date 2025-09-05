@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "./ui/button";
-import { ArrowBigLeft, ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
 import {
   Table,
@@ -12,12 +12,15 @@ import {
 } from "./ui/table";
 import { useInvoice } from "@/context/invoice-context";
 import { formatDate } from "@/utils/invoice-format-date";
+import { generatePDF } from "@/utils/generatePDF";
 
 export const InvoicePreview = ({ onBack }: { onBack: () => void }) => {
   const { invoice } = useInvoice();
 
   //function to download the pdf file
-  function handleDownloadPDF() {}
+  function handleDownloadPDF() {
+    generatePDF(invoice);
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">
