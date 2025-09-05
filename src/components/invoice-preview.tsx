@@ -10,35 +10,34 @@ import {
   TableHeader,
   TableRow,
 } from "./ui/table";
+import { useInvoice } from "@/context/invoice-context";
+import { formatDate } from "@/utils/invoice-format-date";
 
-const items = [
-  {
-    id: "1",
-    description: "Item 1",
-    quantity: 1,
-    rate: 100,
-    amount: 100,
-  },
-  {
-    id: "2",
-    description: "Item 2",
-    quantity: 1,
-    rate: 100,
-    amount: 100,
-  },
-];
+export const InvoicePreview = ({ onBack }: { onBack: () => void }) => {
+  const { invoice } = useInvoice();
 
-export const InvoicePreview = () => {
+  //function to download the pdf file
+  function handleDownloadPDF() {}
+
   return (
     <div className="min-h-screen bg-gray-50 p-4">
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Invoice Preview</h1>
           <div className="space-x-2">
-            <Button variant={"outline"} className="cursor-pointer" size={"sm"}>
+            <Button
+              variant={"outline"}
+              className="cursor-pointer"
+              size={"sm"}
+              onClick={onBack}
+            >
               <ArrowLeft className="w-4 h-4" /> Back to Edit
             </Button>
-            <Button className="cursor-pointer" size={"sm"}>
+            <Button
+              className="cursor-pointer"
+              size={"sm"}
+              onClick={handleDownloadPDF}
+            >
               <Download className="w-4 h-4" /> Download PDF
             </Button>
           </div>
@@ -50,10 +49,12 @@ export const InvoicePreview = () => {
             <div className="flex justify-between items-start mb-8">
               <div>
                 <h1 className="text-3xl font-bold mb-2">INVOICE</h1>
-                <p className="text-gray-600">#32894578984</p>
+                <p className="text-gray-600">{invoice.invoiceNumber}</p>
               </div>
               <div className="text-right">
-                <p className="text-sm text-gray-600">Date : 12/06/2023</p>
+                <p className="text-sm text-gray-600">
+                  Date : {formatDate(invoice.invoiceDate)}
+                </p>
               </div>
             </div>
 
@@ -63,13 +64,13 @@ export const InvoicePreview = () => {
             <div className="grid grid-cols-2 gap-8 mb-8">
               <div>
                 <h1 className="font-semibold mb-2">From :</h1>
-                <p className="font-medium">Vishu</p>
-                <p className="text-gray-600">vishesh@gmail.com</p>
+                <p className="font-medium">{invoice.fromName}</p>
+                <p className="text-gray-600">{invoice.fromEmail}</p>
               </div>
               <div>
                 <h1 className="font-semibold mb-2">To :</h1>
-                <p className="font-medium">Mohit</p>
-                <p className="text-gray-600">mohit@gmail.com</p>
+                <p className="font-medium">{invoice.clientName}</p>
+                <p className="text-gray-600">{invoice.clientEmail}</p>
               </div>
             </div>
 
@@ -84,7 +85,7 @@ export const InvoicePreview = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {items.map((item) => (
+                {invoice.items.map((item) => (
                   <TableRow key={item.id} className="border-b">
                     <TableCell className="text-left py-2">
                       {item.description}
@@ -108,15 +109,15 @@ export const InvoicePreview = () => {
               <div className="w-64 space-y-2">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span>$100</span>
+                  <span>{Number(invoice.subtotal).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Tax (10%)</span>
-                  <span>$10</span>
+                  <span>Tax ({invoice.taxRate})</span>
+                  <span>{invoice.taxAmount}</span>
                 </div>
                 <div className="flex justify-between font-bold text-lg border-t pt-2">
                   <span>Total : </span>
-                  <span>$110</span>
+                  <span>{invoice.total.toFixed(2)}</span>
                 </div>
               </div>
             </div>

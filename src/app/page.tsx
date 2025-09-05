@@ -10,7 +10,7 @@ const Home = () => {
   const [preview, setPreview] = useState(false);
 
   if (preview) {
-    return <InvoicePreview />;
+    return <InvoicePreview onBack={() => setPreview(false)} />;
   }
 
   return (

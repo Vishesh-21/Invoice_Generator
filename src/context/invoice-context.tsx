@@ -1,6 +1,7 @@
 "use client";
 
 import { InvoiceData, InvoiceItem } from "@/types/invoice-types";
+import { calculateInvoiceTotal } from "@/utils/calculations";
 import { initialInvoiceData } from "@/utils/invoice-initial-data";
 import { createContext, useContext, useState } from "react";
 
@@ -26,6 +27,15 @@ export function InvoiceProvider({ children }: { children: React.ReactNode }) {
   //function to update invoice data
   function updateInvoice(updates: Partial<InvoiceData>) {
     const newInvoice = { ...invoice, ...updates };
+    if (updates.items || updates.taxRate !== undefined) {
+      const { subtotal, taxAmount, total } = calculateInvoiceTotal(
+        updates.items || invoice.items,
+        updates.taxRate !== undefined ? updates.taxRate : invoice.taxRate
+      );
+      newInvoice.subtotal = subtotal;
+      newInvoice.taxAmount = taxAmount;
+      newInvoice.total = total;
+    }
     setInvoice(newInvoice);
   }
 
@@ -38,7 +48,7 @@ export function InvoiceProvider({ children }: { children: React.ReactNode }) {
       rate: 0,
       amount: 0,
     };
-    updateInvoice({ items: [newItem, ...invoice.items] });
+    updateInvoice({ items: [...invoice.items, newItem] });
   }
 
   //function to remove item from items of invoice
